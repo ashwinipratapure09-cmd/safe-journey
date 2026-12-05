@@ -1,56 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>SAFE JOURNEY</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body{font-family:Arial;text-align:center;background:#eef2ff;padding:15px}
-h1{color:#4f46e5}
-.box{background:white;padding:18px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 4px 10px #ccc}
-input,select{padding:11px;width:92%;margin:8px;border-radius:8px;border:1px solid #ccc;font-size:15px}
-button{padding:12px 25px;background:#4f46e5;color:white;border:none;border-radius:10px;font-size:16px}
-.card{background:#f8f8ff;padding:12px;margin:10px;border-radius:10px;text-align:left;border-left:5px solid green}
-.red{border-left:5px solid red}
-</style>
+<title>Safe Journey | Travel Safe, Travel Happy</title>
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-<h1>🎓 SAFE JOURNEY</h1>
-<p>Student College me HAI ya NAHI? Aur KAHA HAI?</p>
-<div class="box">
-<h3>📷 ID Card SCAN</h3>
-<input id="name" placeholder="Student Ka Naam - Ex: Riya">
-<input id="id" placeholder="ID Number - Ex: 101">
-<select id="place">
-<option value="Main Gate - COLLEGE ME HAI">Main Gate - College me HAI</option>
-<option value="Classroom - CLASS ME HAI">Classroom - Class me HAI</option>
-<option value="Library - LIBRARY ME HAI">Library - Library me HAI</option>
-<option value="Lab - LAB ME HAI">Lab - Lab me HAI</option>
-<option value="Canteen - CANTEEN ME HAI">Canteen - Canteen me HAI</option>
-<option value="Main Gate OUT - COLLEGE SE NIKAL GAYA">Main Gate OUT - College se Nikal Gaya</option>
-</select>
-<br><br>
-<button onclick="scan()">SCAN KARO ✅</button>
-<p id="msg" style="color:green;font-weight:bold"></p>
+
+<div class="top-bar">🛡️ 100% Safe Travel | 24x7 Support | Book Your Journey</div>
+
+<div class="hero">
+  <div class="badge">⭐ #1 Trusted Travel Partner</div>
+  <h1>Safe <span>Journey</span></h1>
+  <p>Safe Travel • Best Price • Full Support</p>
+  <a href="#book" class="hero-btn">Book Your Trip →</a>
+  <div class="stats">
+    <div><b>10,000+</b><br>Happy Travellers</div>
+    <div><b>500+</b><br>Routes</div>
+    <div><b>4.9⭐</b><br>Rating</div>
+  </div>
 </div>
-<h2>📍 LIVE - Student Kaha Hai?</h2>
-<div id="list" class="box"><p>Abhi koi scan nahi hua...</p></div>
-<script>
-let students=[];
-function scan(){
-let n=document.getElementById('name').value;
-let i=document.getElementById('id').value;
-let p=document.getElementById('place').value;
-if(n==""||i==""){alert("Naam aur ID likho!");return;}
-let time=new Date().toLocaleTimeString();
-let isOut=p.includes("NIKAL GAYA");
-students.unshift({n,i,p,time,isOut});
-document.getElementById('msg').innerHTML="✅ SCAN HO GAYA! "+n+" - "+p+" - "+time;
-let html="";
-students.forEach(s=>{
-html+=`<div class="card ${s.isOut?'red':''}"><b>${s.n} (ID: ${s.i})</b><br>📍 ${s.p}<br>🕒 ${s.time}<br>${s.isOut?'Status: COLLEGE ME NAHI HAI ❌':'Status: COLLEGE ME HAI ✅'}</div>`;
-});
-document.getElementById('list').innerHTML=html;
-}
-</script>
+
+<div class="card" id="book">
+  <h2>🚌 Book Your Journey</h2>
+  <p class="sub">Details bharo, hum aapko call karenge</p>
+
+  <label>Apna Naam</label>
+  <input type="text" placeholder="Ex: Ashwini Pratapure">
+
+  <label>Kahan Se?</label>
+  <input type="text" placeholder="Ex: Hasanparthy">
+
+  <label>Kahan Tak?</label>
+  <input type="text" placeholder="Ex: Hyderabad">
+
+  <label>Date</label>
+  <input type="date">
+
+  <label>Mobile Number</label>
+  <input type="text" placeholder="Ex: 98765 43210">
+
+  <button onclick="alert('Thank You! Hum aapko jaldi call karenge 🙏')">✨ Book Now →</button>
+  <p class="secure">🔒 Tumhara data 100% Safe hai</p>
+</div>
+
+<div class="features">
+  <div>🛡️<br><b>100% Safe</b><br>Verified Drivers</div>
+  <div>💰<br><b>Best Price</b><br>No Hidden Charges</div>
+  <div>📞<br><b>24x7 Support</b><br>Har Time Help</div>
+</div>
+
+<div class="why">
+  <h2>Why Safe Journey?</h2>
+  <p>✅ GPS Tracking &nbsp; ✅ Lady Safety &nbsp; ✅ Clean Buses<br>✅ On-Time Pickup &nbsp; ✅ Easy Refund</p>
+</div>
+
+<div class="footer">Made with ❤️ | Safe Journey © 2026</div>
+
 </body>
 </html>
