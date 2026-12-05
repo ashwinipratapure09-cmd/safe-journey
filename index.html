@@ -7,27 +7,25 @@
 body{margin:0;font-family:Arial;background:#f5f0ff;color:#333}
 header{background:#6a11cb;color:white;padding:20px;text-align:center}
 header h1{margin:0;font-size:28px}
-header p{margin:5px 0 0}
-.hero{background:linear-gradient(135deg,#6a11cb,#2575fc);color:white;text-align:center;padding:50px 20px}
-.hero h2{font-size:32px;margin:0}
-.hero p{font-size:16px}
+.hero{background:linear-gradient(135deg,#6a11cb,#2575fc);color:white;text-align:center;padding:40px 20px}
+.hero h2{font-size:30px;margin:0}
 .hero button{background:#ffcc00;border:none;padding:12px 25px;font-size:16px;font-weight:bold;border-radius:25px;margin-top:15px}
 .box{display:flex;flex-wrap:wrap;justify-content:center;padding:20px;gap:15px}
 .card{background:white;width:280px;padding:20px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);text-align:center}
-.card h3{color:#6a11cb}
+.formbox{background:white;max-width:400px;margin:10px auto 30px;padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.formbox h2{text-align:center;color:#6a11cb}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+.bookbtn{background:#25D366;color:white;width:100%;padding:14px;border:none;border-radius:10px;font-size:17px;font-weight:bold}
 footer{background:#222;color:white;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<header>
-<h1>✈️ Safe Journey</h1>
-<p>Travel Safe, Travel Happy</p>
-</header>
+<header><h1>✈️ Safe Journey</h1><p>Travel Safe, Travel Happy</p></header>
 
 <div class="hero">
 <h2>Your Safe Travel Partner</h2>
 <p>We make your journey safe, easy and memorable.</p>
-<button>Book Your Trip</button>
+<button onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book Your Trip</button>
 </div>
 
 <div class="box">
@@ -36,8 +34,34 @@ footer{background:#222;color:white;text-align:center;padding:20px}
 <div class="card"><h3>📞 24/7 Support</h3><p>We are always here to help you.</p></div>
 </div>
 
-<footer>
-<p>Made with ❤️ by Ashwini | Safe Journey</p>
-</footer>
+<div class="formbox" id="book">
+<h2>📝 Book Your Trip</h2>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Your Phone Number" type="tel">
+<input id="from" placeholder="From - Kahan Se?">
+<input id="to" placeholder="To - Kahan Tak?">
+<input id="date" type="date">
+<select id="persons"><option>1 Person</option><option>2 Persons</option><option>3 Persons</option><option>4+ Persons</option></select>
+<button class="bookbtn" onclick="bookNow()">Book on WhatsApp ✅</button>
+<p style="text-align:center;font-size:13px;color:#777">Submit karte hi details WhatsApp pe khulegi</p>
+</div>
+
+<footer><p>Made with ❤️ by Ashwini | Safe Journey</p></footer>
+
+<script>
+function bookNow(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let f=document.getElementById('from').value;
+let t=document.getElementById('to').value;
+let d=document.getElementById('date').value;
+let per=document.getElementById('persons').value;
+if(!n || !p || !f || !t){alert('Please sab bhariye!');return;}
+let msg="Hello Safe Journey! New Booking:%0AName: "+n+"%0APhone: "+p+"%0AFrom: "+f+"%0ATo: "+t+"%0ADate: "+d+"%0APersons: "+per;
+// YAHAN APNA NUMBER DALO - 91 ke saath, bina + ke
+let myNumber="919999999999";
+window.open("https://wa.me/"+myNumber+"?text="+msg,"_blank");
+}
+</script>
 </body>
 </html>
