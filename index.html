@@ -2,20 +2,21 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safe Journey - Verified Drivers</title>
+<title>Safe Journey - All Languages</title>
 <style>
 body{margin:0;font-family:Arial;background:#f5f0ff;color:#333}
 header{background:#6a11cb;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:28px}
-.hero{background:linear-gradient(135deg,#6a11cb,#2575fc);color:white;text-align:center;padding:35px 20px}
-.hero h2{font-size:28px;margin:0}
-.hero button{background:#ffcc00;border:none;padding:12px 25px;font-size:16px;font-weight:bold;border-radius:25px;margin-top:15px}
+.hero{background:linear-gradient(135deg,#6a11cb,#2575fc);color:white;text-align:center;padding:30px 20px}
+.hero button{background:#ffcc00;border:none;padding:12px 25px;font-size:16px;font-weight:bold;border-radius:25px;margin-top:10px}
+.langbar{background:white;text-align:center;padding:12px;position:sticky;top:0;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.langbar button{padding:8px 12px;margin:3px;border:1px solid #6a11cb;border-radius:20px;background:white;font-weight:bold;cursor:pointer}
+.langbar button.active{background:#6a11cb;color:white}
 .section{padding:20px;text-align:center}
 .section h2{color:#6a11cb}
 .drivers{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
 .dcard{background:white;width:280px;padding:20px;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:left}
 .dcard img{width:70px;height:70px;border-radius:50%;object-fit:cover}
-.badge{background:#25D366;color:white;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge{background:#25D366;color:white;padding:4px 10px;border-radius:20px;font-size:12px}
 .star{color:#ffaa00}
 .formbox{background:white;max-width:400px;margin:10px auto 30px;padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
 .formbox h2{text-align:center;color:#6a11cb}
@@ -25,71 +26,82 @@ footer{background:#222;color:white;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>✈️ Safe Journey</h1><p>Travel Safe, Travel Happy</p></header>
+<header><h1>✈️ Safe Journey</h1><p id="t-tag">Travel Safe, Travel Happy</p></header>
+
+<div class="langbar">
+<button onclick="setLang('en')" id="b-en" class="active">English</button>
+<button onclick="setLang('hi')" id="b-hi">हिन्दी</button>
+<button onclick="setLang('te')" id="b-te">తెలుగు</button>
+<button onclick="setLang('ta')" id="b-ta">தமிழ்</button>
+<button onclick="setLang('mr')" id="b-mr">मराठी</button>
+<button onclick="setLang('kn')" id="b-kn">ಕನ್ನಡ</button>
+</div>
 
 <div class="hero">
-<h2>Your Safe Travel Partner</h2>
-<p>100% Verified Drivers | No Cheating | 24/7 Support</p>
-<button onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book Your Trip</button>
+<h2 id="t-hero">Your Safe Travel Partner</h2>
+<p id="t-sub">100% Verified Drivers | No Cheating | 24/7 Support</p>
+<button onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})" id="t-bookbtn1">Book Your Trip</button>
 </div>
 
 <div class="section">
-<h2>✅ Our Verified Drivers</h2>
-<p>Aadhar + License + Police Verified</p>
+<h2 id="t-driverTitle">✅ Our Verified Drivers</h2>
+<p id="t-driverSub">Aadhar + License + Police Verified</p>
 <div class="drivers">
-
-<div class="dcard">
-<img src="https://i.pravatar.cc/150?img=12">
-<h3>Ramesh Kumar <span class="badge">✔ VERIFIED</span></h3>
-<p><span class="star">⭐ 4.9</span> | 250+ Rides | 5 Yrs Exp.</p>
-<p>🚗 Swift Dzire | TS09 AB 1234</p>
-<p>✅ Aadhar Verified<br>✅ License Verified<br>✅ Police Check Clear</p>
-</div>
-
-<div class="dcard">
-<img src="https://i.pravatar.cc/150?img=32">
-<h3>Priya Sharma <span class="badge">✔ VERIFIED</span></h3>
-<p><span class="star">⭐ 4.8</span> | 180+ Rides | 4 Yrs Exp.</p>
-<p>🚗 Ertiga | TS10 XY 5678</p>
-<p>✅ Aadhar Verified<br>✅ License Verified<br>✅ Women Safety Trained</p>
-</div>
-
-<div class="dcard">
-<img src="https://i.pravatar.cc/150?img=53">
-<h3>Vikram Reddy <span class="badge">✔ VERIFIED</span></h3>
-<p><span class="star">⭐ 5.0</span> | 320+ Rides | 6 Yrs Exp.</p>
-<p>🚗 Innova | TS08 PQ 9012</p>
-<p>✅ Aadhar Verified<br>✅ License Verified<br>✅ 24/7 Night Driver</p>
-</div>
-
+<div class="dcard"><img src="https://i.pravatar.cc/150?img=12"><h3>Ramesh Kumar <span class="badge">✔ VERIFIED</span></h3><p><span class="star">⭐ 4.9</span> | 250+ Rides</p><p>🚗 Swift Dzire | TS09 AB 1234</p></div>
+<div class="dcard"><img src="https://i.pravatar.cc/150?img=32"><h3>Priya Sharma <span class="badge">✔ VERIFIED</span></h3><p><span class="star">⭐ 4.8</span> | 180+ Rides</p><p>🚗 Ertiga | TS10 XY 5678</p></div>
+<div class="dcard"><img src="https://i.pravatar.cc/150?img=53"><h3>Vikram Reddy <span class="badge">✔ VERIFIED</span></h3><p><span class="star">⭐ 5.0</span> | 320+ Rides</p><p>🚗 Innova | TS08 PQ 9012</p></div>
 </div>
 </div>
 
 <div class="formbox" id="book">
-<h2>📝 Book Your Trip</h2>
+<h2 id="t-formTitle">📝 Book Your Trip</h2>
 <input id="name" placeholder="Your Name">
-<input id="phone" placeholder="Your Phone Number" type="tel">
-<input id="from" placeholder="From - Kahan Se?">
-<input id="to" placeholder="To - Kahan Tak?">
+<input id="phone" placeholder="Phone Number" type="tel">
+<input id="from" placeholder="From">
+<input id="to" placeholder="To">
 <input id="date" type="date">
-<select id="driver"><option>Any Verified Driver</option><option>Ramesh Kumar - 4.9 ⭐</option><option>Priya Sharma - 4.8 ⭐ (Female Driver)</option><option>Vikram Reddy - 5.0 ⭐</option></select>
-<button class="bookbtn" onclick="bookNow()">Book on WhatsApp ✅</button>
+<select id="driver"><option>Any Verified Driver</option><option>Ramesh Kumar - 4.9 ⭐</option><option>Priya Sharma - 4.8 ⭐</option><option>Vikram Reddy - 5.0 ⭐</option></select>
+<button class="bookbtn" onclick="bookNow()" id="t-bookbtn2">Book on WhatsApp ✅</button>
 </div>
 
-<footer><p>Made with ❤️ by Ashwini | Safe Journey - Ideathon Project</p></footer>
+<footer><p id="t-foot">Made with ❤️ by Ashwini | Safe Journey - Ideathon</p></footer>
 
 <script>
+let T={
+en:{tag:"Travel Safe, Travel Happy",hero:"Your Safe Travel Partner",sub:"100% Verified Drivers | No Cheating | 24/7 Support",book1:"Book Your Trip",driverTitle:"✅ Our Verified Drivers",driverSub:"Aadhar + License + Police Verified",form:"📝 Book Your Trip",book2:"Book on WhatsApp ✅",foot:"Made with ❤️ by Ashwini | Safe Journey - Ideathon",name:"Your Name",phone:"Phone Number",from:"From - Where From?",to:"To - Where To?"},
+hi:{tag:"Surakshit Yatra, Khush Yatra",hero:"Aapka Surakshit Travel Saathi",sub:"100% Verified Driver | No Dhokha | 24/7 Madad",book1:"Apni Yatra Book Karein",driverTitle:"✅ Hamare Verified Driver",driverSub:"Aadhar + License + Police Se Verified",form:"📝 Apni Yatra Book Karein",book2:"WhatsApp Par Book Karein ✅",foot:"Ashwini dwara banaya gaya | Safe Journey - Ideathon",name:"Aapka Naam",phone:"Phone Number",from:"Kahan Se?",to:"Kahan Tak?"},
+te:{tag:"Surakshitanga Prayanam, Santhoshanga Prayanam",hero:"Mee Surakshita Travel Partner",sub:"100% Verified Drivers | Mosam Ledu | 24/7 Support",book1:"Mee Trip Book Chesukondi",driverTitle:"✅ Maa Verified Drivers",driverSub:"Aadhar + License + Police Verified",form:"📝 Mee Trip Book Chesukondi",book2:"WhatsApp Lo Book Chesukondi ✅",foot:"Ashwini Cheyabadindi | Safe Journey - Ideathon",name:"Mee Peru",phone:"Phone Number",from:"Ekkada Nundi?",to:"Ekkada Varaku?"},
+ta:{tag:"Paadhukaappana Payanam, Magizhchiyana Payanam",hero:"Ungal Paadhukaappana Travel Partner",sub:"100% Verified Drivers | Yemaatram Illai | 24/7 Support",book1:"Ungal Payanathai Book Seiyungal",driverTitle:"✅ Engal Verified Drivers",driverSub:"Aadhar + License + Police Verified",form:"📝 Ungal Payanathai Book Seiyungal",book2:"WhatsApp Il Book Seiyungal ✅",foot:"Ashwini Uruvaakkiyadhu | Safe Journey - Ideathon",name:"Ungal Peyar",phone:"Phone Number",from:"Engirundhu?",to:"Engu Varai?"},
+mr:{tag:"Surakshit Pravas, Anandhi Pravas",hero:"Tumcha Surakshit Travel Saathi",sub:"100% Verified Driver | Fasavnuk Nahi | 24/7 Madat",book1:"Tumcha Pravas Book Kara",driverTitle:"✅ Amche Verified Driver",driverSub:"Aadhar + License + Police Verified",form:"📝 Tumcha Pravas Book Kara",book2:"WhatsApp Var Book Kara ✅",foot:"Ashwini Ne Banavle | Safe Journey - Ideathon",name:"Tumche Naav",phone:"Phone Number",from:"Kuthun?",to:"Kuthe Paryant?"},
+kn:{tag:"Surakshita Prayana, Santosha Prayana",hero:"Nimma Surakshita Travel Partner",sub:"100% Verified Drivers | Mosha Illa | 24/7 Support",book1:"Nimma Trip Book Maadi",driverTitle:"✅ Namma Verified Drivers",driverSub:"Aadhar + License + Police Verified",form:"📝 Nimma Trip Book Maadi",book2:"WhatsApp Nalli Book Maadi ✅",foot:"Ashwini Rachaane | Safe Journey - Ideathon",name:"Nimma Hesaru",phone:"Phone Number",from:"Ellinda?",to:"Ellige?"}
+};
+function setLang(l){
+let d=T[l];
+document.getElementById('t-tag').innerText=d.tag;
+document.getElementById('t-hero').innerText=d.hero;
+document.getElementById('t-sub').innerText=d.sub;
+document.getElementById('t-bookbtn1').innerText=d.book1;
+document.getElementById('t-driverTitle').innerText=d.driverTitle;
+document.getElementById('t-driverSub').innerText=d.driverSub;
+document.getElementById('t-formTitle').innerText=d.form;
+document.getElementById('t-bookbtn2').innerText=d.book2;
+document.getElementById('t-foot').innerText=d.foot;
+document.getElementById('name').placeholder=d.name;
+document.getElementById('phone').placeholder=d.phone;
+document.getElementById('from').placeholder=d.from;
+document.getElementById('to').placeholder=d.to;
+document.querySelectorAll('.langbar button').forEach(b=>b.classList.remove('active'));
+document.getElementById('b-'+l).classList.add('active');
+}
 function bookNow(){
 let n=document.getElementById('name').value;
 let p=document.getElementById('phone').value;
 let f=document.getElementById('from').value;
 let t=document.getElementById('to').value;
 let d=document.getElementById('date').value;
-let dr=document.getElementById('driver').value;
-if(!n || !p || !f || !t){alert('Please sab bhariye!');return;}
-let msg="Hello Safe Journey! New Booking:%0AName: "+n+"%0APhone: "+p+"%0AFrom: "+f+"%0ATo: "+t+"%0ADate: "+d+"%0ADriver: "+dr;
-let myNumber="919999999999";
-window.open("https://wa.me/"+myNumber+"?text="+msg,"_blank");
+if(!n || !p || !f || !t){alert('Please fill all!');return;}
+let msg="Hello Safe Journey! New Booking:%0AName: "+n+"%0APhone: "+p+"%0AFrom: "+f+"%0ATo: "+t+"%0ADate: "+d;
+window.open("https://wa.me/919999999999?text="+msg,"_blank");
 }
 </script>
 </body>
